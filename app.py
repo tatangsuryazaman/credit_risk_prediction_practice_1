@@ -9,7 +9,7 @@ st.tittle('Credit Risk Prediction App')
 st.write('Enter application information to predict if the credit risk is good or bad')
 
 age = st.number_input('Age', min_value=18, max_value=80, value=30)
-sex = st.selectbox('Sex, ['male', 'female'])
+sex = st.selectbox('Sex', ['male', 'female'])
 job = st.number_input('Job (0-3)', min_value=0, max_value=3, value=1)
 housing = st.selectbox('Housing', ['own', 'rent', 'free'])
 saving_accounts = st.selectbox('Saving Accounts', ['little', 'moderate', 'quite rich', 'rich'])
