@@ -2,10 +2,10 @@ import streamlit as st
 import pandas as pd
 import joblib
 
-model = joblib.load('/Users/tatangzaman/Downloads/practice1/extra_trees_credit_model.pkl')
+model = joblib.load('extra_trees_credit_model.pkl')
 encoder = {col : joblib.load(f'{col}_encoder.pkl') for col in ['Sex', 'Housing', 'Saving accounts', 'Checking account']}
 
-st.tittle('Credit Risk Prediction App')
+st.title('Credit Risk Prediction App')
 st.write('Enter application information to predict if the credit risk is good or bad')
 
 age = st.number_input('Age', min_value=18, max_value=80, value=30)
@@ -29,7 +29,7 @@ input_df = pd.DataFrame({
 })
 
 if st.button('Predict Risk'):
-    pred = modelpredict(input_df)[0]
+    pred = model.predict(input_df)[0]
     if pred == 1:
         st.success('Good')
     else:
